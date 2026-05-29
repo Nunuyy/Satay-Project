@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sate Nusantara — Premium 3D Satay Ordering Experience</title>
+    
+    <!-- Google Fonts for Premium Culinary Brand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Style Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Background Overlay / Ambience -->
+        <div class="ambient-glow"></div>
+        <div class="vignette"></div>
+
+        <!-- Header Brand -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="brand-sub">CITA RASA MAESTRO</span>
+                <h1 class="brand-main">Sate Nusantara</h1>
+            </div>
+            <div class="tagline">
+                <span class="badge">UMKM Premium Launch</span>
+            </div>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <main class="app-layout">
+            
+            <!-- LEFT PANEL: Satay Customization -->
+            <section class="panel panel-left" id="customizer-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Racik Sate Anda</h2>
+                    <p>Sesuaikan rasa, tusukan, dan pelengkap sesuai selera</p>
+                </div>
+                
+                <div class="panel-content">
+                    <!-- Flavor Selector -->
+                    <div class="control-group">
+                        <label class="control-label">Pilih Varian Sate</label>
+                        <div class="flavor-selector">
+                            <button class="flavor-btn active" data-flavor="asin" id="btn-flavor-asin">
+                                <div class="flavor-icon">🍢</div>
+                                <div class="flavor-details">
+                                    <span class="flavor-name">Sate Asin Original</span>
+                                    <span class="flavor-desc">Gurih asin tradisional, bumbu meresap & smoky</span>
+                                </div>
+                            </button>
+                            
+                            <button class="flavor-btn" data-flavor="manis" id="btn-flavor-manis">
+                                <div class="flavor-icon">🥜</div>
+                                <div class="flavor-details">
+                                    <span class="flavor-name">Sate Manis Kacang</span>
+                                    <span class="flavor-desc">Saus kacang kental karamel manis gurih premium</span>
+                                </div>
+                            </button>
+                            
+                            <button class="flavor-btn" data-flavor="pedas" id="btn-flavor-pedas">
+                                <div class="flavor-icon">🌶️</div>
+                                <div class="flavor-details">
+                                    <span class="flavor-name">Sate Asin Pedas</span>
+                                    <span class="flavor-desc">Original dengan taburan bubuk cabai pedas membara</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector (Multiples of 5) -->
+                    <div class="control-group">
+                        <label class="control-label">Jumlah Tusuk <span class="label-info">(Kelipatan 5, Maks. 30)</span></label>
+                        <div class="qty-selector">
+                            <button class="qty-btn" data-qty="5">5</button>
+                            <button class="qty-btn active" data-qty="10">10</button>
+                            <button class="qty-btn" data-qty="15">15</button>
+                            <button class="qty-btn" data-qty="20">20</button>
+                            <button class="qty-btn" data-qty="25">25</button>
+                            <button class="qty-btn" data-qty="30">30</button>
+                        </div>
+                    </div>
+
+                    <!-- Toppings (Checkbox Grid) -->
+                    <div class="control-group">
+                        <label class="control-label">Bahan Pelengkap (Topping)</label>
+                        <div class="topping-selector">
+                            <label class="topping-checkbox" id="lbl-top-bawang">
+                                <input type="checkbox" name="toppings" value="bawang" checked>
+                                <div class="checkbox-custom">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="topping-info">
+                                    <span class="topping-name">Bawang Goreng</span>
+                                    <span class="topping-price">+Rp 2.000</span>
+                                </div>
+                            </label>
+                            
+                            <label class="topping-checkbox" id="lbl-top-cabe">
+                                <input type="checkbox" name="toppings" value="cabe">
+                                <div class="checkbox-custom">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="topping-info">
+                                    <span class="topping-name">Irisan Cabai Rawit</span>
+                                    <span class="topping-price">+Rp 1.500</span>
+                                </div>
+                            </label>
+                            
+                            <label class="topping-checkbox" id="lbl-top-timun">
+                                <input type="checkbox" name="toppings" value="timun" checked>
+                                <div class="checkbox-custom">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="topping-info">
+                                    <span class="topping-name">Acar Mentimun</span>
+                                    <span class="topping-price">+Rp 2.000</span>
+                                </div>
+                            </label>
+
+                            <label class="topping-checkbox" id="lbl-top-lontong">
+                                <input type="checkbox" name="toppings" value="lontong">
+                                <div class="checkbox-custom">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="topping-info">
+                                    <span class="topping-name">Lontong Premium</span>
+                                    <span class="topping-price">+Rp 5.000</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Info (Live Customization Price) -->
+                    <div class="price-display-wrapper">
+                        <div class="price-detail">
+                            <span>Harga per Porsi</span>
+                            <h3 class="customizer-price" id="customizer-price-text">Rp 30.000</h3>
+                        </div>
+                        <button class="add-portion-btn" id="btn-add-portion">
+                            <span>Tambah Porsi</span>
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CENTER PANEL: Cinematic 3D Viewport -->
+            <section class="panel-center">
+                <!-- 3D Canvas Container -->
+                <div class="viewport-3d" id="canvas-container">
+                    <canvas id="three-canvas"></canvas>
+                    
+                    <!-- 3D UI Overlay -->
+                    <div class="canvas-ui-overlay">
+                        <div class="instruction-drag">
+                            <span class="drag-icon"><i class="fa-solid fa-arrows-spin"></i></span>
+                            <span class="drag-text">Putar sate untuk detail panggangan</span>
+                        </div>
+                        <div class="smoke-toggle-wrap">
+                            <button class="interactive-circle-btn" id="btn-toggle-smoke" title="Nyalakan Asap">
+                                <i class="fa-solid fa-smog"></i>
+                            </button>
+                            <button class="interactive-circle-btn" id="btn-toggle-rotate" title="Auto Putar">
+                                <i class="fa-solid fa-rotate"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Display (Current Plate Config) -->
+                    <div class="plate-status">
+                        <span class="status-flavor" id="status-flavor-name">Sate Asin Original</span>
+                        <span class="status-divider">|</span>
+                        <span class="status-qty" id="status-qty-count">10 Tusuk</span>
+                    </div>
+
+                    <!-- Loading Screen -->
+                    <div class="loader-overlay" id="loader">
+                        <div class="loader-content">
+                            <div class="loader-spinner"></div>
+                            <h2>Menyiapkan Arang & Piringan...</h2>
+                            <p>Merender visual premium 3D kuliner Nusantara</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Order Summary -->
+            <section class="panel panel-right" id="summary-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-receipt"></i> Ringkasan Pesanan</h2>
+                    <p>Daftar porsi sate yang siap dipanggang</p>
+                </div>
+
+                <div class="panel-content flex-grow">
+                    <!-- Portion List Container -->
+                    <div class="cart-items-wrapper" id="cart-list">
+                        <!-- Empty Cart State -->
+                        <div class="empty-cart-state" id="empty-cart">
+                            <div class="empty-icon">🍢</div>
+                            <h3>Keranjang Masih Kosong</h3>
+                            <p>Silakan racik sate Anda di panel kiri dan klik "Tambah Porsi" untuk memulai.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-footer">
+                    <!-- Cart Summary Values -->
+                    <div class="cart-totals">
+                        <div class="total-row">
+                            <span>Total Sate</span>
+                            <span class="total-val" id="total-skewers-count">0 Tusuk</span>
+                        </div>
+                        <div class="total-row highlight">
+                            <span>Subtotal Pembayaran</span>
+                            <span class="total-val price-counter" id="total-price-text">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Checkout Button -->
+                    <button class="checkout-btn" id="btn-checkout">
+                        <span class="btn-shine"></span>
+                        <span class="btn-text">Bakar Sekarang 🔥</span>
+                        <div class="ember-btn-particles"></div>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Checkout Success Modal -->
+        <div class="modal-overlay" id="checkout-modal">
+            <div class="modal-card">
+                <div class="modal-success-icon">🔥</div>
+                <h2>Pesanan Dikirim ke Pemanggang!</h2>
+                <p>Sate Anda sedang dipanggang di atas bara arang kayu kelapa asli.</p>
+                
+                <div class="modal-details">
+                    <div class="detail-row">
+                        <span>Status</span>
+                        <span class="status-badge pulse">Sedang Dipanggang</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Estimasi Selesai</span>
+                        <span>12-15 Menit</span>
+                    </div>
+                    <div class="detail-row highlight">
+                        <span>Total Pembayaran</span>
+                        <strong id="modal-total-price">Rp 75.000</strong>
+                    </div>
+                </div>
+
+                <button class="modal-close-btn" id="btn-close-modal">Pesan Sate Baru 🍢</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Libraries -->
+    <!-- Load Three.js first -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Load OrbitControls from same version to avoid mismatch -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Load GSAP for UI and counting animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Load Custom Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
